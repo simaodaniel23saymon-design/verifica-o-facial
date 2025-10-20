@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificação Facial - Grana sem Terno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Verificação Facial</h1>
+    <p>Grave um pequeno vídeo mostrando o seu rosto para confirmar a identidade.</p>
+
+    <input type="text" id="nome" placeholder="Seu nome completo" required />
+
+    <video id="preview" autoplay playsinline></video>
+    <button id="gravar">Gravar vídeo</button>
+    <button id="parar" disabled>Parar gravação</button>
+
+    <form id="uploadForm" method="POST" action="https://formspree.io/f/xzzjqeaz" enctype="multipart/form-data">
+      <input type="file" id="arquivo" name="arquivo" hidden />
+      <input type="hidden" id="nomeForm" name="nome" />
+      <button type="submit" id="enviar" disabled>Enviar verificação</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificação Facial</title>
+<style>
+  body { background:#111; color:#FFD700; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; }
+  .container { background:#000; color:#FFD700; padding:25px; border-radius:20px; max-width:450px; text-align:center; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+  video { border:3px solid #FFD700; border-radius:12px; width:100%; margin-bottom:20px; }
+  .buttons { display:flex; justify-content:center; gap:15px; }
+  button, label[for="uploadVideo"] { flex:1; background:#FFD700; color:#000; padding:12px 0; border:none; border-radius:10px; font-weight:bold; cursor:pointer; transition: all 0.3s; }
+  button:hover, label[for="uploadVideo"]:hover { background: #e6c200; transform: scale(1.05); }
+  input[type="file"] { display:none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Verificação Facial</h2>
+  <video id="videoDisplay" controls></video>
+  <div class="buttons">
+    <button id="startRecording">Gravar Vídeo</button>
+    <label for="uploadVideo">Carregar Vídeo</label>
+    <input type="file" id="uploadVideo" accept="video/*">
+  </div>
+</div>
+<script>
+  const videoDisplay = document.getElementById('videoDisplay');
+  const uploadVideo = document.getElementById('uploadVideo');
+  const startRecording = document.getElementById('startRecording');
+
+  uploadVideo.addEventListener('change', function() {
+    const file = this.files[0];
+    if(file) {
+      const url = URL.createObjectURL(file);
+      videoDisplay.src = url;
+      // integrar com verificação facial manualmente
+    }
+  });
+
+  startRecording.addEventListener('click', async () => {
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      videoDisplay.srcObject = stream;
+      videoDisplay.play();
+      // integrar gravação com sua função existente
+    } else {
+      alert('Seu dispositivo não suporta gravação de vídeo.');
+    }
+  });
+</script>
+</body>
+</html>

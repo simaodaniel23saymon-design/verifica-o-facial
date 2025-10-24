@@ -1,0 +1,1 @@
+PWA Verificação Facial Mbulo Mobile - offline. Instruções: descompactar, abrir index.html no navegador do celular e escolher 'Add to Home screen' para instalar como app. Vídeos ficam armazenados localmente via IndexedDB.

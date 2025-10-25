@@ -1,33 +1,63 @@
-<!doctype html>
-<html lang="pt">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Verificação Facial Mbulo Mobile</title>
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#000000"/>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora jurosPooolpays</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="wrap">
+  <!-- YouTube button top-right -->
+  <a id="yt-link" class="yt-button" href="https://youtube.com/@granasemterno?si=vgbvvOTORxD6dYqC" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path fill="#fff" d="M23.5 6.2s-.2-1.7-.8-2.4c-.8-.9-1.7-.9-2.1-1C16.6 2.4 12 2.4 12 2.4s-4.6 0-8.6.4c-.5 0-1.4 0-2.1 1C.7 4.5.5 6.2.5 6.2S.2 8 .2 9.9v.2C.2 12.7.5 14.6.5 14.6s.2 1.7.8 2.4c.8.9 1.9.9 2.4 1 1.8.2 7.4.4 7.4.4s4.6 0 8.6-.4c.5 0 1.4 0 2.1-1 .6-.7.8-2.4.8-2.4s.3-2 .3-3.9v-.2c0-1.9-.3-3.7-.3-3.7z"></path>
+      <path fill="#ff0000" d="M9.8 15.5V8.6l6.1 3.4-6.1 3.5z"></path>
+    </svg>
+  </a>
+
+  <!-- Language flags top-left -->
+  <div class="lang-switch" id="lang-switch" aria-label="Escolher idioma">
+    <button data-lang="pt-BR" class="flag active" title="Português (BR)">🇧🇷</button>
+    <button data-lang="en" class="flag" title="English">🇬🇧</button>
+    <button data-lang="pt-PT" class="flag" title="Português (PT)">🇵🇹</button>
+    <button data-lang="hi" class="flag" title="हिन्दी">🇮🇳</button>
+  </div>
+
+  <main class="container">
     <div class="card">
-      <h1 class="title">Carregue o seu vídeo de verificação facial</h1>
-      <label class="btn file-btn" for="fileInput">Enviar vídeo</label>
-      <input id="fileInput" type="file" accept="video/*" hidden>
-      <div id="meta" class="meta"></div>
-      <video id="player" controls style="display:none"></video>
-      <div class="controls" id="controls" style="display:none">
-        <button id="playBtn" class="btn">▶️ Reproduzir vídeo</button>
+      <header class="card-header">
+        <h1 id="title">Calculadora jurosPooolpays</h1>
+        <p id="subtitle" class="muted">Calcule rendimento com ciclos compostos</p>
+      </header>
+
+      <div class="form">
+        <label for="capital" id="label-capital">Capital Inicial (R$):</label>
+        <input type="number" id="capital" placeholder="Ex: 1000.00" min="0.01" step="0.01" />
+
+        <label for="tempoTotal" id="label-tempo">Tempo Total (dias):</label>
+        <input type="number" id="tempoTotal" placeholder="Ex: 60" min="1" />
+
+        <label for="ciclo" id="label-ciclo">Escolha o Ciclo de Aporte:</label>
+        <select id="ciclo">
+          <option value="1-0.005">Ciclo 1 Dia (0,5%)</option>
+          <option value="5-0.03">Ciclo 5 Dias (3%)</option>
+          <option value="10-0.07">Ciclo 10 Dias (7%)</option>
+          <option value="20-0.18">Ciclo 20 Dias (18%)</option>
+        </select>
+
+        <button id="calc-btn" class="primary" type="button">Calcular Rendimento</button>
+
+        <div id="resultado" class="resultado-area" aria-live="polite">
+          Preencha os campos e clique em Calcular.
+        </div>
       </div>
-      <div id="status" class="status"></div>
-      <footer class="footer">Mbulo Mobile</footer>
+
+      <footer class="card-footer muted small">
+        <span id="note">Cálculo baseado em ciclos completos.</span>
+      </footer>
     </div>
   </main>
-<script src="script.js"></script>
-<script>
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-</script>
+
+  <script src="script.js"></script>
 </body>
 </html>
